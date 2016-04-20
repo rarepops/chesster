@@ -1,0 +1,57 @@
+using UnityEngine;
+using System.Collections;
+
+public class Square : MonoBehaviour
+{
+	public Draught draught;
+	public Light glow;
+	public int line;
+	public int row;
+
+	public float height
+	{
+		get
+		{
+			return transform.GetChild(0).localScale.y * transform.localScale.y;
+		}
+	}
+
+	public Vector3 positionCalculatedDraught
+	{
+		get
+		{
+			return new Vector3(transform.position.x, transform.position.y + height, transform.position.z);
+		}
+	}
+
+	public bool isOccupied;
+
+
+	void Awake ()
+	{
+		transform.GetChild(1).GetComponent<SquareClick>().parentSquare = this;
+	}
+
+	public void ToggleGlow (bool state)
+	{
+		glow.enabled = state;
+	}
+
+	void OnTriggerEnter (Collider col)
+	{
+		if(col != null && col.tag != gameObject.tag)
+		{
+			draught = col.gameObject.GetComponent<Draught>();
+			isOccupied = true;
+		}
+	}
+
+	void OnTriggerExit (Collider col)
+	{
+		if(col != null && col.tag != gameObject.tag)
+		{
+			draught = null;
+			isOccupied = false;
+		}
+	}
+}
