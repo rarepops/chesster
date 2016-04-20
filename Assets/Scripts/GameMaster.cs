@@ -6,7 +6,6 @@ using System.Collections.Generic;
 public class GameMaster : MonoBehaviour
 {
 	public static GameMaster GM;
-	public BoardGenerator bg;
 	public List<GameObject> UI;
 	public int gameState;
 
@@ -27,6 +26,7 @@ public class GameMaster : MonoBehaviour
 	{
 
 	}
+    
 
 	void UpdateTime ()
 	{
@@ -35,6 +35,4 @@ public class GameMaster : MonoBehaviour
 		seconds %= 60;
 		UI[0].GetComponent<Text>().text = "Time Passed: " + minutes.ToString("00") + ":" + seconds.ToString("00");
 	}
-
-
 }

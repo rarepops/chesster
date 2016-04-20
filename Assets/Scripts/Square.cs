@@ -5,8 +5,8 @@ public class Square : MonoBehaviour
 {
 	public Draught draught;
 	public Light glow;
-	public int line;
 	public int row;
+	public int column;
 
 	public float height
 	{

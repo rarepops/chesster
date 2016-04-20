@@ -4,6 +4,7 @@ using System.Collections.Generic;
 
 public class BoardGenerator : MonoBehaviour
 {
+    public static BoardGenerator BG;
 	public GameObject squareLight;
 	public GameObject squareDark;
 	public GameObject checkerLight;
@@ -25,6 +26,7 @@ public class BoardGenerator : MonoBehaviour
 	public int squaresNumber;
 	[Range(1, 8)]
 	public int checkerRows;
+
 	public int calculatedCheckerRows
 	{
 		get
@@ -36,6 +38,7 @@ public class BoardGenerator : MonoBehaviour
 			return checkerRows;
 		}
 	}
+
 	public bool flipped;
 	public bool debugDraw;
 
@@ -45,8 +48,15 @@ public class BoardGenerator : MonoBehaviour
 
 	void Awake ()
 	{
-		GameMaster.GM.bg = this;
-	}
+        if(BG == null)
+        {
+            BG = this;
+        }
+        else
+        {
+            Destroy(this);
+        }
+    }
 
 	void Update ()
 	{
@@ -86,8 +96,8 @@ public class BoardGenerator : MonoBehaviour
 				tmpSquare.name = "Square " + letter[i] + "-" + (j + 1);
 				tmpSquare.transform.SetParent(transform.GetChild(0));
 				tmpSquare.transform.localScale = new Vector3(scale, scale / 2, scale);
-				tmpSquare.GetComponent<Square>().line = i;
-				tmpSquare.GetComponent<Square>().row = j;
+				tmpSquare.GetComponent<Square>().row = i;
+				tmpSquare.GetComponent<Square>().column = j;
 				squares[i][j] = tmpSquare;
 			}
 		}
