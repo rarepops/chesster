@@ -5,78 +5,226 @@ using System.Collections.Generic;
 public class Draught : MonoBehaviour
 {
     public int team;
-    public Type type;
+    public DraughtType type;
     public Light glow;
-    public bool canAttack;
+    public DraughtState state;
     public List<Square> validMovementSquares;
 
+    public int row;
+    public int column;
 
-    public int row
+    public void Promote ()
     {
-        get
+        if(type != DraughtType.King)
         {
-            if(square == null)
+            if(team == 1)
             {
-                return -1;
+                if(row == BoardGenerator.BG.squaresNumber - 1)
+                {
+                    transform.GetChild(0).gameObject.SetActive(true);
+                    type = DraughtType.King;
+                }
             }
-            return square.GetComponent<Square>().row;
+            if(team == 2)
+            {
+                if(row == 0)
+                {
+                    transform.GetChild(0).gameObject.SetActive(true);
+                    type = DraughtType.King;
+                }
+            }
         }
     }
 
-    public int column
+    public void Compute ()
     {
-        get
+        List<Square> tmpValidMovementSquares = new List<Square>();
+        if(team == 1 || type == DraughtType.King)
         {
-            if(square == null)
+            if(IsInsideBounds(row + 1))
             {
-                return -1;
+                if(IsInsideBounds(column - 1))
+                {
+                    tmpValidMovementSquares.Add(BoardGenerator.BG.GetSquare(row + 1, column - 1));
+                }
+                if(IsInsideBounds(column + 1))
+                {
+                    tmpValidMovementSquares.Add(BoardGenerator.BG.GetSquare(row + 1, column + 1));
+                }
             }
-            return square.GetComponent<Square>().column;
+        }
+        if(team == 2 || type == DraughtType.King)
+        {
+            if(IsInsideBounds(row - 1))
+            {
+                if(IsInsideBounds(column - 1))
+                {
+                    tmpValidMovementSquares.Add(BoardGenerator.BG.GetSquare(row - 1, column - 1));
+                }
+                if(IsInsideBounds(column + 1))
+                {
+                    tmpValidMovementSquares.Add(BoardGenerator.BG.GetSquare(row - 1, column + 1));
+                }
+            }
+        }
+
+        List<Square> tmpValidEnemySquares = new List<Square>();
+        foreach(Square square in tmpValidMovementSquares)
+        {
+            if(square.isOccupied)
+            {
+                if(square.draught.team != team)
+                {
+                    int tmpRow = square.row + (square.row - row);
+                    int tmpColumn = square.column + (square.column - column);
+                    if(IsInsideBounds(tmpRow) && IsInsideBounds(tmpColumn))
+                    {
+                        Square tmpSquare = BoardGenerator.BG.GetSquare(tmpRow, tmpColumn);
+                        if(!tmpSquare.isOccupied)
+                        {
+                            tmpValidEnemySquares.Add(tmpSquare);
+                        }
+                    }
+                }
+            }
+        }
+
+        if(tmpValidEnemySquares.Count == 0 && tmpValidMovementSquares.Count == 0)
+        {
+            state = DraughtState.Idle;
+            return;
+        }
+        if(tmpValidEnemySquares.Count != 0)
+        {
+            validMovementSquares = tmpValidEnemySquares;
+            state = DraughtState.Attack;
+        }
+        else
+        {
+            for(int i = tmpValidMovementSquares.Count - 1; i >= 0; i--)
+            {
+                if(tmpValidMovementSquares[i].isOccupied)
+                {
+                    tmpValidMovementSquares.RemoveAt(i);
+                }
+            }
+            if(tmpValidMovementSquares.Count == 0)
+            {
+                state = DraughtState.Idle;
+                return;
+            }
+            validMovementSquares = tmpValidMovementSquares;
+            state = DraughtState.Move;
         }
     }
 
-    private GameObject square;
-
-    private void Compute ()
+    public void Compute (int row, int column)
     {
-        List<Square> tmpValidSquares = new List<Square>();
-        if(team == 1 || type == Type.King)
+        List<Square> tmpValidMovementSquares = new List<Square>();
+        if(team == 1 || type == DraughtType.King)
         {
-            if(IsInsideBounds(row - 1) && IsInsideBounds(column - 1))
+            if(IsInsideBounds(row + 1))
             {
-
+                if(IsInsideBounds(column - 1))
+                {
+                    tmpValidMovementSquares.Add(BoardGenerator.BG.GetSquare(row + 1, column - 1));
+                }
+                if(IsInsideBounds(column + 1))
+                {
+                    tmpValidMovementSquares.Add(BoardGenerator.BG.GetSquare(row + 1, column + 1));
+                }
             }
+        }
+        if(team == 2 || type == DraughtType.King)
+        {
+            if(IsInsideBounds(row - 1))
+            {
+                if(IsInsideBounds(column - 1))
+                {
+                    tmpValidMovementSquares.Add(BoardGenerator.BG.GetSquare(row - 1, column - 1));
+                }
+                if(IsInsideBounds(column + 1))
+                {
+                    tmpValidMovementSquares.Add(BoardGenerator.BG.GetSquare(row - 1, column + 1));
+                }
+            }
+        }
+
+        List<Square> tmpValidEnemySquares = new List<Square>();
+        foreach(Square square in tmpValidMovementSquares)
+        {
+            if(square.isOccupied)
+            {
+                if(square.draught.team != team)
+                {
+                    int tmpRow = square.row + (square.row - row);
+                    int tmpColumn = square.column + (square.column - column);
+                    if(IsInsideBounds(tmpRow) && IsInsideBounds(tmpColumn))
+                    {
+                        Square tmpSquare = BoardGenerator.BG.GetSquare(tmpRow, tmpColumn);
+                        if(!tmpSquare.isOccupied)
+                        {
+                            tmpValidEnemySquares.Add(tmpSquare);
+                        }
+                    }
+                }
+            }
+        }
+
+        if(tmpValidEnemySquares.Count == 0 && tmpValidMovementSquares.Count == 0)
+        {
+            state = DraughtState.Idle;
+            return;
+        }
+        if(tmpValidEnemySquares.Count != 0)
+        {
+            validMovementSquares = tmpValidEnemySquares;
+            state = DraughtState.Attack;
+        }
+        else
+        {
+            for(int i = tmpValidMovementSquares.Count - 1; i >= 0; i--)
+            {
+                if(tmpValidMovementSquares[i].isOccupied)
+                {
+                    tmpValidMovementSquares.RemoveAt(i);
+                }
+            }
+            if(tmpValidMovementSquares.Count == 0)
+            {
+                state = DraughtState.Idle;
+                return;
+            }
+            validMovementSquares = tmpValidMovementSquares;
+            state = DraughtState.Move;
         }
     }
 
     public bool IsInsideBounds (int x)
-{
-    if(x > 0 && x < BoardGenerator.BG.squaresNumber)
     {
-        return true;
+        if(x >= 0 && x < BoardGenerator.BG.squaresNumber)
+        {
+            return true;
+        }
+
+        return false;
     }
 
-    return false;
-}
-
-public void ToggleGlow (bool state)
-{
-    glow.enabled = state;
-}
-
-void OnMouseOver ()
-{
-    if(Input.GetMouseButtonDown(0))
+    public void ToggleGlow (bool state)
     {
-
+        foreach(Square square in validMovementSquares)
+        {
+            square.ToggleGlow(state);
+        }
+        glow.enabled = state;
     }
-}
 
-void OnTriggerEnter (Collider col)
-{
-    if(col != null)
+    void OnMouseOver ()
     {
-        square = col.gameObject;
+        if(Input.GetMouseButtonDown(0))
+        {
+            Compute();
+            GameMaster.GM.SelectDraught(this);
+        }
     }
-}
 }

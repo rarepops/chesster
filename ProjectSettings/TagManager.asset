@@ -5,7 +5,10 @@ TagManager:
   serializedVersion: 2
   tags:
   - Square
+  - Draught
+  - Board
   - Checker
+  - Save
   layers:
   - Default
   - TransparentFX

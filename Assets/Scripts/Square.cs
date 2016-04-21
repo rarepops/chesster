@@ -25,7 +25,7 @@ public class Square : MonoBehaviour
 	}
 
 	public bool isOccupied;
-
+    
 
 	void Awake ()
 	{
@@ -37,11 +37,19 @@ public class Square : MonoBehaviour
 		glow.enabled = state;
 	}
 
+    public void ClearSquare()
+    {
+        draught = null;
+        isOccupied = false;
+    }
+
 	void OnTriggerEnter (Collider col)
 	{
 		if(col != null && col.tag != gameObject.tag)
 		{
 			draught = col.gameObject.GetComponent<Draught>();
+            draught.row = row;
+            draught.column = column;
 			isOccupied = true;
 		}
 	}

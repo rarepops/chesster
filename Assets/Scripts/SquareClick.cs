@@ -9,7 +9,7 @@ public class SquareClick : MonoBehaviour
 	{
 		if(Input.GetMouseButtonDown(0))
 		{
-			//GameMaster.GM.ClickedSquare(parentSquare);
+			GameMaster.GM.ClickedSquare(parentSquare);
 		}
 	}
 }
