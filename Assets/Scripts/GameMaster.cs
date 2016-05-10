@@ -182,7 +182,7 @@ public class GameMaster : MonoBehaviour
     {
         if(!finished)
         {
-            int seconds = (int) Time.time + 1;
+            int seconds = (int) Time.timeSinceLevelLoad + 1;
             int minutes = seconds / 60;
             seconds %= 60;
             UI[0].GetComponent<Text>().text = "Time Passed: " + minutes.ToString("00") + ":" + seconds.ToString("00");
