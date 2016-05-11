@@ -1702,6 +1702,7 @@ MonoBehaviour:
   gameState: 1
   finished: 0
   wh: {fileID: 94619219}
+  round: 0
 --- !u!4 &814003370
 Transform:
   m_ObjectHideFlags: 0
@@ -4036,7 +4037,7 @@ MonoBehaviour:
   scale: 1
   distanceScale: 1
   regenerate: 1
-  squaresNumber: 7
+  squaresNumber: 8
   draughtRows: 3
   flipped: 0
   debugDraw: 1
