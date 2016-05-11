@@ -79,6 +79,7 @@ GameObject:
   - 65: {fileID: 6572956}
   - 54: {fileID: 5420230}
   - 114: {fileID: 11437884}
+  - 114: {fileID: 11424294}
   m_Layer: 0
   m_Name: Draught Black
   m_TagString: Checker
@@ -182,7 +183,7 @@ Transform:
   m_PrefabInternal: {fileID: 100100000}
   m_GameObject: {fileID: 145492}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: -4, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children:
   - {fileID: 421148}
@@ -411,9 +412,9 @@ Rigidbody:
   m_PrefabInternal: {fileID: 100100000}
   m_GameObject: {fileID: 145492}
   serializedVersion: 2
-  m_Mass: 1
-  m_Drag: 0
-  m_AngularDrag: 0.05
+  m_Mass: 100
+  m_Drag: 1
+  m_AngularDrag: 1
   m_UseGravity: 1
   m_IsKinematic: 0
   m_Interpolate: 0
@@ -441,8 +442,8 @@ Light:
   serializedVersion: 6
   m_Type: 2
   m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_Intensity: 4
-  m_Range: 2
+  m_Intensity: 6
+  m_Range: 1.1
   m_SpotAngle: 30
   m_CookieSize: 10
   m_Shadows:
@@ -464,6 +465,20 @@ Light:
   m_ShadowRadius: 0
   m_ShadowAngle: 0
   m_AreaSize: {x: 1, y: 1}
+--- !u!114 &11424294
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_PrefabParentObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 100100000}
+  m_GameObject: {fileID: 145492}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4f8005984ec692143abae357273a7649, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  speedX: 0.98
+  speedY: 6.48
+  speedZ: -0.96
 --- !u!114 &11437884
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -499,7 +514,7 @@ ReflectionProbe:
   m_Importance: 1
   m_BoxSize: {x: 3, y: 3, z: 3}
   m_BoxOffset: {x: 0, y: 0, z: 0}
-  m_NearClip: 0.3
+  m_NearClip: 0.01
   m_FarClip: 1000
   m_ShadowDistance: 100
   m_ClearFlags: 1

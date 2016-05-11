@@ -299,7 +299,7 @@ Light:
   serializedVersion: 6
   m_Type: 2
   m_Color: {r: 0.1586206, g: 1, b: 0, a: 1}
-  m_Intensity: 8
+  m_Intensity: 6
   m_Range: 1
   m_SpotAngle: 30
   m_CookieSize: 10
@@ -318,7 +318,7 @@ Light:
     serializedVersion: 2
     m_Bits: 4294967295
   m_Lightmapping: 4
-  m_BounceIntensity: 1
+  m_BounceIntensity: 0
   m_ShadowRadius: 0
   m_ShadowAngle: 0
   m_AreaSize: {x: 1, y: 1}
@@ -347,8 +347,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   draught: {fileID: 0}
   glow: {fileID: 10815524}
-  line: 0
   row: 0
+  column: 0
   isOccupied: 0
 --- !u!1001 &100100000
 Prefab:

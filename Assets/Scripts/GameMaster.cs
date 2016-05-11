@@ -104,16 +104,16 @@ public class GameMaster : MonoBehaviour
 
     void InitRound ()
     {
-        foreach(Draught draught in BoardGenerator.BG.draughtList)
-        {
-            draught.Promote();
-        }
         UI[1].GetComponent<Text>().text = "Turn: Team " + gameState;
         bool forceAttack = false;
         List<Draught> draughts = BoardGenerator.BG.GetDraughts(gameState);
         List<Draught> attackingDraughts = new List<Draught>();
         List<Draught> movableDraughts = new List<Draught>();
 
+        foreach(Draught draught in BoardGenerator.BG.draughtList)
+        {
+            draught.Promote();
+        }
         foreach(Draught draught in draughts)
         {
             draught.Compute();
