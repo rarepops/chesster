@@ -12,6 +12,7 @@ public class GameMaster : MonoBehaviour
     public int gameState;
     public bool finished;
     public WinHandler wh;
+    public int round;
 
     void Awake ()
     {
@@ -23,6 +24,7 @@ public class GameMaster : MonoBehaviour
         {
             Destroy(this);
         }
+        round = 0;
         InvokeRepeating("UpdateTime", 0, 0.9f);
         Invoke("InitRound", 0.05f);
     }
@@ -109,10 +111,12 @@ public class GameMaster : MonoBehaviour
         List<Draught> draughts = BoardGenerator.BG.GetDraughts(gameState);
         List<Draught> attackingDraughts = new List<Draught>();
         List<Draught> movableDraughts = new List<Draught>();
-
-        foreach(Draught draught in BoardGenerator.BG.draughtList)
+        if(round != 0)
         {
-            draught.Promote();
+            foreach(Draught draught in BoardGenerator.BG.draughtList)
+            {
+                draught.Promote();
+            }
         }
         foreach(Draught draught in draughts)
         {
@@ -136,6 +140,7 @@ public class GameMaster : MonoBehaviour
         {
             selectableDraughts = movableDraughts;
         }
+        ++round;
     }
 
     void NextRound ()
