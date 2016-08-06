@@ -9,9 +9,17 @@ public class Draught : MonoBehaviour
     public Light glow;
     public DraughtState state;
     public List<Square> validMovementSquares;
+    public List<AudioClip> audioClips;
 
     public int row;
     public int column;
+
+    private AudioSource _audioSrc;
+
+    void Awake()
+    {
+        _audioSrc = GetComponent<AudioSource>();
+    }
 
     public void Promote ()
     {
@@ -225,6 +233,16 @@ public class Draught : MonoBehaviour
         {
             Compute();
             GameMaster.GM.SelectDraught(this);
+            if (GameMaster.GM.selectedDraught == this)
+            {
+                PlaySound(_audioSrc, audioClips[0]);
+            }
         }
+    }
+
+    public void PlaySound(AudioSource audioSrc, AudioClip ac)
+    {
+        audioSrc.clip = ac;
+        audioSrc.Play();
     }
 }

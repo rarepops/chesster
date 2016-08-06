@@ -13,6 +13,7 @@ public class GameMaster : MonoBehaviour
     public bool finished;
     public WinHandler wh;
     public int round;
+    public List<AudioClip> audioClips;
 
     void Awake ()
     {
@@ -72,6 +73,7 @@ public class GameMaster : MonoBehaviour
                     if(selectedDraught.state == DraughtState.Attack)
                     {
                         selectedDraught.transform.position = squareClicked.positionCalculatedDraught;
+                        selectedDraught.PlaySound(selectedDraught.GetComponent<AudioSource>(), selectedDraught.audioClips[1]);
 
                         Square enemySquare = BoardGenerator.BG.GetSquare((selectedDraught.row + squareClicked.row) / 2, (selectedDraught.column + squareClicked.column) / 2);
                         Draught toDestroy = enemySquare.draught;
@@ -96,6 +98,7 @@ public class GameMaster : MonoBehaviour
                         {
                             selectedDraught.ToggleGlow(false);
                             selectedDraught.transform.position = squareClicked.positionCalculatedDraught;
+                            selectedDraught.PlaySound(selectedDraught.GetComponent<AudioSource>(), selectedDraught.audioClips[1]);
                             Invoke("NextRound", 0.1f);
                         }
                     }
@@ -111,12 +114,16 @@ public class GameMaster : MonoBehaviour
         List<Draught> draughts = BoardGenerator.BG.GetDraughts(gameState);
         List<Draught> attackingDraughts = new List<Draught>();
         List<Draught> movableDraughts = new List<Draught>();
-        if(round != 0)
+        if (round != 0)
         {
-            foreach(Draught draught in BoardGenerator.BG.draughtList)
+            foreach (Draught draught in BoardGenerator.BG.draughtList)
             {
                 draught.Promote();
             }
+        }
+        else
+        {
+            PlaySound(Camera.main.GetComponent<AudioSource>(), audioClips[0], false);
         }
         foreach(Draught draught in draughts)
         {
@@ -163,6 +170,7 @@ public class GameMaster : MonoBehaviour
                 selectableDraughts.Clear();
                 wh.ToggleWin(1);
                 finished = true;
+                PlaySound(Camera.main.GetComponent<AudioSource>(), audioClips[1],false);
             }
         }
         if(gameState == 2)
@@ -171,6 +179,7 @@ public class GameMaster : MonoBehaviour
             {
                 selectableDraughts.Clear();
                 wh.ToggleWin(2);
+                PlaySound(Camera.main.GetComponent<AudioSource>(), audioClips[1],false);
                 finished = true;
             }
         }
@@ -192,5 +201,12 @@ public class GameMaster : MonoBehaviour
             seconds %= 60;
             UI[0].GetComponent<Text>().text = "Time Passed: " + minutes.ToString("00") + ":" + seconds.ToString("00");
         }
+    }
+
+    public static void PlaySound(AudioSource audioSrc, AudioClip ac,bool loop)
+    {
+        audioSrc.clip = ac;
+        audioSrc.loop = loop;
+        audioSrc.Play();
     }
 }
