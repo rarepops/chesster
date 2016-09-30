@@ -1,6 +1,6 @@
 fileFormatVersion: 2
-guid: f245bff4aaa912b41a7c300cd3dc722b
-timeCreated: 1461241460
+guid: c5c8a1ec0f1bf8d479babc6a55b11030
+timeCreated: 1475272091
 licenseType: Free
 TextureImporter:
   fileIDToRecycleName: {}
@@ -46,9 +46,11 @@ TextureImporter:
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spritePixelsToUnits: 100
   alphaIsTransparency: 0
+  spriteTessellationDetail: -1
   textureType: 1
   buildTargetSettings: []
   spriteSheet:
+    serializedVersion: 2
     sprites: []
     outline: []
   spritePackingTag: 
